@@ -1,30 +1,30 @@
-public class Tree{
+public class BinaryTree{
     private int data;
-    private Tree left;
-    private Tree right;
+    private BinaryTree left;
+    private BinaryTree right;
 
-    public Tree(int data){
+    public BinaryTree(int data){
         this.data = data;
         this.left = null;
         this.right = null;
     }
 
-    public static Tree buildTree(){
-        return buildTree(1);
+    public static BinaryTree buildBinaryTree(){
+        return buildBinaryTree(1);
     }
 
-    private static Tree buildTree(int value){
+    private static BinaryTree buildBinaryTree(int value){
         if(value > 15){
             return null;
         }
 
-        Tree node = new Tree(value);
-        node.left = buildTree(value * 2);
-        node.right = buildTree(value * 2 + 1);
+        BinaryTree node = new BinaryTree(value);
+        node.left = buildBinaryTree(value * 2);
+        node.right = buildBinaryTree(value * 2 + 1);
         return node;
     }
 
-    public static void preorder(Tree node){
+    public static void preorder(BinaryTree node){
         if(node == null){
             return;
         }
@@ -34,7 +34,7 @@ public class Tree{
         preorder(node.right);
     }
 
-    public static void inorder(Tree node){
+    public static void inorder(BinaryTree node){
         if(node == null){
             return;
         }
@@ -44,7 +44,7 @@ public class Tree{
         inorder(node.right);
     }
 
-    public static void postorder(Tree node){
+    public static void postorder(BinaryTree node){
         if(node == null){
             return;
         }
@@ -55,7 +55,7 @@ public class Tree{
     }
 
     public static void main(String[] args){
-        Tree root = buildTree();
+        BinaryTree root = buildBinaryTree();
 
         System.out.print("Preorder: ");
         preorder(root);
@@ -74,11 +74,11 @@ public class Tree{
         return data;
     }
 
-    public Tree getLeft(){
+    public BinaryTree getLeft(){
         return left;
     }
 
-    public Tree getRight(){
+    public BinaryTree getRight(){
         return right;
     }
 }
